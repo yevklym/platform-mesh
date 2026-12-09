@@ -9,6 +9,8 @@ data:
       # Production workloads resolve public Platform Mesh hostnames through DNS.
       # Do not route them to an implementation-specific Service ClusterIP.
       services:
+        authorization-controller:
+          values: {}
         infra:
           values:
             keycloak:

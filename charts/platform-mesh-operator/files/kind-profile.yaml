@@ -190,6 +190,11 @@ data:
                 requests:
                   cpu: 50m
                   memory: 64Mi
+        authorization-controller:
+          values:
+            hostAliases:
+              enabled: true
+              entries: *hostAliasesEntries
         pm-openfga-operator:
           values:
             hostAliases:

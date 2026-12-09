@@ -52,6 +52,8 @@ platformMesh:
   extraFeatureToggles: []
   # -- `spec.authentication` of the PlatformMesh resource: the OIDC issuer kcp and the portal use instead of Keycloak. Needs the `feature-disable-keycloak` toggle.
   authentication: {}
+  # -- Authorization backend for this installation. Defaults to openfga.
+  authorization: {}
   # -- `spec.values` of the PlatformMesh resource: component chart values and deployment settings merged over the profile. Set service enabled flags in the top-level services map; they become spec.services.
   values: {}
 
@@ -152,6 +154,8 @@ clusterScopedName:
 # Service enable/disable settings rendered into PlatformMesh.spec.services when ocm.enabled=true.
 services:
   # operators
+  authorization-controller:
+    enabled: true
   account-operator:
     enabled: true
   extension-manager-operator:

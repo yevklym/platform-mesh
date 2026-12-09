@@ -274,6 +274,21 @@ var DefaultImageResources = []ServiceDefaults{
 		},
 	},
 	{
+		ServiceName: pmcorev1alpha1.AuthorizationController,
+		Suspend:     true,
+		SyncWave:    4,
+		ImageResources: []ImageResource{
+			{
+				Annotations: ImageResourceAnnotations{
+					Repo:      "oci",
+					Artifact:  "image",
+					For:       "authorization-controller",
+					Unsuspend: "true",
+				},
+			},
+		},
+	},
+	{
 		ServiceName: pmcorev1alpha1.ExtensionManagerOperator,
 		Suspend:     true,
 		SyncWave:    4,
