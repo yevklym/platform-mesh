@@ -84,6 +84,7 @@ operator match the snapshot:
             - args:
                 - fga
                 - --fga-target=openfga.platform-mesh-system.svc.cluster.local:8081
+                - --creator-bindings-enabled=false
                 - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
                 - --leader-elect
                 - --metrics-bind-address=:9090
@@ -179,6 +180,7 @@ operator match the snapshot:
             - args:
                 - model-generator
                 - --fga-target=openfga.platform-mesh-system.svc.cluster.local:8081
+                - --creator-bindings-enabled=false
                 - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
                 - --leader-elect
                 - --metrics-bind-address=:9090
@@ -267,6 +269,7 @@ operator match the snapshot:
             - args:
                 - initializer
                 - --fga-target=openfga.platform-mesh-system.svc.cluster.local:8081
+                - --creator-bindings-enabled=false
                 - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
                 - --test=myval
                 - --test2=myval
@@ -379,6 +382,7 @@ operator match the snapshot:
             - args:
                 - system
                 - --fga-target=openfga.platform-mesh-system.svc.cluster.local:8081
+                - --creator-bindings-enabled=false
                 - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
                 - --leader-elect
                 - --metrics-bind-address=:9090
@@ -474,6 +478,7 @@ operator match the snapshot:
             - args:
                 - terminator
                 - --fga-target=openfga.platform-mesh-system.svc.cluster.local:8081
+                - --creator-bindings-enabled=false
                 - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
                 - --leader-elect
                 - --metrics-bind-address=:9090
@@ -626,6 +631,7 @@ operator match the snapshot w. sentry:
             - args:
                 - fga
                 - --fga-target=openfga.platform-mesh-system.svc.cluster.local:8081
+                - --creator-bindings-enabled=false
                 - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
                 - --leader-elect
                 - --metrics-bind-address=:9090
@@ -734,6 +740,7 @@ operator match the snapshot w. sentry:
             - args:
                 - model-generator
                 - --fga-target=openfga.platform-mesh-system.svc.cluster.local:8081
+                - --creator-bindings-enabled=false
                 - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
                 - --leader-elect
                 - --metrics-bind-address=:9090
@@ -835,6 +842,7 @@ operator match the snapshot w. sentry:
             - args:
                 - initializer
                 - --fga-target=openfga.platform-mesh-system.svc.cluster.local:8081
+                - --creator-bindings-enabled=false
                 - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
                 - --leader-elect
                 - --metrics-bind-address=:9090
@@ -979,6 +987,7 @@ operator match the snapshot w. sentry:
             - args:
                 - system
                 - --fga-target=openfga.platform-mesh-system.svc.cluster.local:8081
+                - --creator-bindings-enabled=false
                 - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
                 - --leader-elect
                 - --metrics-bind-address=:9090
@@ -1087,6 +1096,7 @@ operator match the snapshot w. sentry:
             - args:
                 - terminator
                 - --fga-target=openfga.platform-mesh-system.svc.cluster.local:8081
+                - --creator-bindings-enabled=false
                 - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
                 - --leader-elect
                 - --metrics-bind-address=:9090

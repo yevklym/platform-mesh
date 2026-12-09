@@ -4,6 +4,9 @@ metadata:
   name: {{ include "common.entity.name" . }}-terminator
   namespace: {{ .Release.Namespace }}
 spec:
+  {{- if .Values.authorizationMigration.pauseWriters }}
+  replicas: 0
+  {{- end }}
   revisionHistoryLimit: {{ .Values.deployment.revisionHistoryLimit }}
   selector:
     matchLabels:
@@ -33,6 +36,7 @@ spec:
           - --fga-store-id-cache-ttl={{ . }}
           {{- end }}
           - --fga-target={{ .Values.openfga.endpoint }}
+          - --creator-bindings-enabled={{ .Values.authorizationMigration.creatorBindings }}
           {{- if .Values.terminator.kubeconfigSecret }}
           - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
           {{- end }}

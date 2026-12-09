@@ -15,7 +15,7 @@
 apiVersion: apis.kcp.io/v1alpha1
 kind: APIResourceSchema
 metadata:
-  name: v261209-32d41621.platformmeshes.core.platform-mesh.io
+  name: v261209-a829f5db.platformmeshes.core.platform-mesh.io
 spec:
   group: core.platform-mesh.io
   names:
@@ -654,6 +654,26 @@ spec:
         status:
           description: PlatformMeshStatus defines the observed state of PlatformMesh
           properties:
+            authorization:
+              description: AuthorizationStatus records the selected backend before
+                deployment changes.
+              properties:
+                backend:
+                  description: Backend identifies the engine that enforces Platform
+                    Mesh authorization.
+                  type: string
+                existing:
+                  description: Existing identifies an installation whose authorization
+                    predates bindings.
+                  type: boolean
+                phase:
+                  description: AuthorizationMigrationPhase tracks durable cutover
+                    milestones.
+                  type: string
+              required:
+              - backend
+              - phase
+              type: object
             conditions:
               items:
                 description: Condition contains details for one aspect of the current
