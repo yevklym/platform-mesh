@@ -21,6 +21,7 @@ COMPONENT = component(
     alongside=["platformmesh"],
     runtime=go_service(
         path="operators/pm-openfga-operator",
+        overrides={"authorizationMigration": {"pauseWriters": False}},
         workloads=[
             "pm-openfga-operator",
             "pm-openfga-operator-generator",

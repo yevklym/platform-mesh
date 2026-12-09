@@ -13,14 +13,19 @@
 # limitations under the License.
 
 load("../../contrib/tilt/lib/component.Tiltfile", "component", "go_service")
+load("../../contrib/tilt/lib/settings.Tiltfile", "WITHOUT")
 
 COMPONENT = component(
     name="iam-service",
     label="iam",
     # "gateway": the chart ships an HTTPRoute.
     needs=["platform-mesh-operator", "gateway"],
-    alongside=["platformmesh", "keycloak", "openfga"],
+    alongside=["platformmesh", "authorization-controller"],
     runtime=go_service(
         path="services/iam-service",
+        overrides={
+            "idm": {"provider": "none" if "keycloak" in WITHOUT else "keycloak"},
+            "authorizationMigration": {"pauseWriters": False},
+        },
     ),
 )

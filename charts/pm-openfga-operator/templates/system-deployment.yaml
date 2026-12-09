@@ -31,7 +31,6 @@ spec:
           - system
           {{- include "pm-openfga-operator.featureGates" . | indent 10 }}
           - --fga-target={{ .Values.openfga.endpoint }}
-          - --creator-bindings-enabled={{ .Values.authorizationMigration.creatorBindings }}
           {{- if $systemKubeconfigSecret }}
           - --kcp-kubeconfig=/api-kubeconfig/kubeconfig
           {{- end }}
