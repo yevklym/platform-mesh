@@ -130,5 +130,5 @@ init:
   enabled: false
 
 authorizationMigration:
-  # -- Keep the controller paused during the installation’s authorization handoff.
+  # -- Pause reconcilers and continue serving enabled webhooks during the authorization handoff.
   pauseWriters: true
